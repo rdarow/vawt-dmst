@@ -1,0 +1,51 @@
+# Team 421 (ME 448) -- H-rotor VAWT design study.
+# Baseline: 3-blade NACA 0018 rotor sized for a 1 m x 1 m frontal area,
+# evaluated at the 6 m/s design wind speed. Variants change ONE thing at a
+# time (blade count, chord, or solidity) so the effect is easy to attribute.
+#
+# Run:  uv run python -m vawt_dmst run examples/team421_rotor.toml
+
+[flow]
+wind_speed = 6.0              # m/s, design point
+density = 1.225               # kg/m^3, ISA sea level
+kinematic_viscosity = 1.5e-5  # m^2/s, air at ~15 C (only used to report Re_c)
+
+[rotor]
+name = "baseline 3-blade"
+radius = 0.5    # m
+height = 1.0    # m  -> swept area 2RH = 1.0 m^2
+blades = 3
+chord = 0.075   # m  -> sigma = Nc/R = 0.45
+
+# NACA 0018 analytic polar (defaults shown explicitly for traceability).
+[airfoil]
+lift_slope = 6.283185307   # 2*pi per rad, thin-airfoil theory
+cl_max = 1.0
+cd0 = 0.010
+k_drag = 0.020
+cd_90 = 1.8
+alpha_deep_stall_deg = 30.0
+
+[sweep]
+tsr_min = 1.0
+tsr_max = 5.0
+tsr_step = 0.25
+
+[solver]
+n_tubes = 36
+
+[[variant]]
+name = "2-blade, same chord"
+blades = 2                # sigma drops to 0.30
+
+[[variant]]
+name = "4-blade, same chord"
+blades = 4                # sigma rises to 0.60
+
+[[variant]]
+name = "3-blade, 100 mm chord"
+chord = 0.100             # sigma = 0.60 with 3 blades
+
+[[variant]]
+name = "3-blade, sigma 0.25"
+solidity = 0.25           # chord = sigma R / N = 41.7 mm

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vawt-dmst"
+version = "0.1.0"
+description = "Double-multiple streamtube (DMST) performance model for H-rotor vertical-axis wind turbines"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Robert Arowojolu" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.24"]
+keywords = ["wind energy", "VAWT", "Darrieus", "streamtube", "aerodynamics"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.scripts]
+vawt-dmst = "vawt_dmst.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vawt_dmst"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
